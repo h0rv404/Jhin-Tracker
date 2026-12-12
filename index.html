@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jhin Tracker — Ranked Progress</title>
+<title>Jhin Atelier — Tactical Ranked Lab</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -285,6 +285,47 @@ canvas{width:100%!important;display:block;}
 .day-check.checked::after{content:'✓';}
 .day-check:not(.checked)::after{content:'○';color:var(--text3);}
 tr.played-today td{opacity:0.5;}
+/* Native EVA-inspired theme */
+:root[data-eva=modern]{--bg:#09090b;--bg2:#111115;--bg3:#19191d;--bg4:#25252b;--border:#343139;--border2:#51473a;--gold:#c8a96e;--gold2:#ead6ac;--gold-dim:#8b744c;--text:#eeeae3;--text2:#c0bdb7;--text3:#a8a8a0;--green:#75c99b;--red:#ed777d;--red-dim:#3b1922;--blue:#8dbbd4}
+:root[data-eva=original]{--bg:#100909;--bg2:#1a1010;--bg3:#251511;--bg4:#382119;--border:#513326;--border2:#875333;--gold:#f18a38;--gold2:#ffba70;--gold-dim:#ad612b;--text:#ffe2c7;--text2:#e4b994;--text3:#c39876;--green:#79e6a6;--red:#ff6d67;--blue:#9bd5d7}
+:root[data-eva=mono]{--bg:#0d0d0e;--bg2:#151516;--bg3:#1e1e20;--bg4:#2c2c30;--border:#39393d;--border2:#59595d;--gold:#d4d4d4;--gold2:#f4f4f4;--gold-dim:#898989;--text:#f0f0f0;--text2:#c3c3c3;--text3:#a7a7a7}
+.eva-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.eva-controls label,.eva-kicker{font:12px 'Share Tech Mono',monospace;letter-spacing:1.3px;color:var(--gold)}
+.eva-dashboard{display:none}
+:root[data-eva]:not([data-eva=classic]) .eva-dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+:root[data-eva]:not([data-eva=classic]) body::before{background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px;opacity:.12}
+:root[data-eva]:not([data-eva=classic]) .header{background:linear-gradient(110deg,var(--bg2),var(--bg));border-bottom:2px solid var(--gold);flex-wrap:wrap}
+:root[data-eva]:not([data-eva=classic]) .header-icon{background:var(--bg);border:1px solid var(--gold);border-radius:0;box-shadow:none;color:var(--gold);font:700 30px Rajdhani,sans-serif;clip-path:polygon(0 0,80% 0,100% 20%,100% 100%,20% 100%,0 80%)}
+:root[data-eva]:not([data-eva=classic]) .header-text h1{font-size:clamp(28px,4vw,48px);line-height:1;letter-spacing:4px}
+:root[data-eva]:not([data-eva=classic]) .main{max-width:1500px}
+:root[data-eva]:not([data-eva=classic]) :is(.header-badge,.nav-btn,.stat-card,.form-card,.chart-wrap,.compare-card,.champ-card,.rune-card,.hist-item,.table-wrap,.modal,.modal-section,.btn,.badge,.result-btn,.rune-pick-btn,.page-btn,.day-check,select,input,textarea,.racha-alert,.best-badge,.hist-champ,.hist-sup){border-radius:0}
+:root[data-eva]:not([data-eva=classic]) .nav-btn.active{background:var(--gold);color:var(--bg);border-color:var(--gold);box-shadow:none}
+:root[data-eva]:not([data-eva=classic]) :is(.stat-card,.form-card,.chart-wrap,.compare-card,.champ-card,.rune-card,.hist-item,.eva-panel){border-top-color:var(--gold-dim)}
+:root[data-eva]:not([data-eva=classic]) .stat-card::before{opacity:1;background:linear-gradient(90deg,var(--gold) 0 22%,var(--border) 22% 100%)}
+:root[data-eva]:not([data-eva=classic]) :is(.sc-val,.hb-val){font-family:'Share Tech Mono',monospace;font-variant-numeric:tabular-nums}
+:root[data-eva]:not([data-eva=classic]) :is(.sc-lbl,.form-title,.chart-title,.modal-section-title,th){font-family:'Share Tech Mono',monospace;color:var(--text3);font-size:12px;letter-spacing:1px}
+:root[data-eva]:not([data-eva=classic]) :is(.wr-bar,.mu-bar-wrap,.rune-bar-wrap,.stat-row-bar){height:9px;border-radius:0}
+:root[data-eva]:not([data-eva=classic]) :is(.wr-fill,.mu-bar,.rune-bar,.stat-row-fill){border-radius:0;background-image:repeating-linear-gradient(90deg,transparent 0 5px,var(--bg) 5px 7px)}
+:root[data-eva]:not([data-eva=classic]) .wr-bar{width:78px}
+:root[data-eva]:not([data-eva=classic]) thead tr{background:var(--bg4)}
+:root[data-eva]:not([data-eva=classic]) tbody tr:nth-child(even){background:var(--bg2)}
+:root[data-eva]:not([data-eva=classic]) .btn-gold{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+:root[data-eva]:not([data-eva=classic]) .btn-gold:hover{background:var(--gold2)}
+:root[data-eva]:not([data-eva=classic]) .racha-alert{border-left:6px solid var(--red)}
+:root[data-eva]:not([data-eva=classic]) .section-title::before{width:18px;height:12px;background:repeating-linear-gradient(120deg,var(--gold) 0 3px,transparent 3px 6px)}
+:root[data-eva]:not([data-eva=classic]) .hist-dot{border-radius:0;transform:rotate(45deg);box-shadow:none}
+.eva-panel{background:var(--bg2);border:1px solid var(--border);padding:16px;min-width:0}
+.eva-panel h2{font:13px 'Share Tech Mono',monospace;color:var(--gold);letter-spacing:1px;margin:0 0 14px;border-bottom:1px solid var(--border);padding-bottom:9px}
+.eva-value{font:clamp(24px,3vw,36px) 'Share Tech Mono',monospace;color:var(--gold2)}
+.eva-sub{font:12px 'Share Tech Mono',monospace;color:var(--text3);margin-top:7px;overflow-wrap:anywhere}
+.eva-ring-row{display:flex;align-items:center;gap:12px}.eva-ring{width:80px;height:80px;flex-shrink:0;transform:rotate(-90deg)}.eva-ring circle{fill:none;stroke-width:7}.eva-ring .track{stroke:var(--bg4)}.eva-ring .fill{stroke:var(--gold);stroke-dasharray:0 226.2}
+.eva-meter{height:12px;background:var(--bg4);margin:12px 0 8px;overflow:hidden}.eva-meter span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 7px,var(--bg2) 7px 10px)}
+.eva-signal{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.eva-signal span{width:19px;height:19px;display:grid;place-items:center;border:1px solid var(--border);font:11px 'Share Tech Mono',monospace}.eva-signal .win{border-color:var(--green);color:var(--green)}.eva-signal .loss{border-color:var(--red);color:var(--red)}
+.eva-status{font:12px 'Share Tech Mono',monospace;color:var(--green)}.eva-status[data-warning=true]{color:var(--red)}
+:root[data-eva=classic] .eva-kicker{display:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:850px){:root[data-eva]:not([data-eva=classic]) .eva-dashboard{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.nav-btn,.btn{transition:none}}
+
 </style>
 <body>
 
@@ -375,9 +416,9 @@ tr.played-today td{opacity:0.5;}
 
 
 <div class="header">
-  <div class="header-icon">🎯</div>
+  <div class="header-icon" aria-hidden="true">IV</div>
   <div class="header-text">
-    <h1>Jhin Tracker</h1>
+    <div class="eva-kicker">ATELIER // 004 — RANKED CONTROL SYSTEM</div><h1>Jhin Atelier</h1>
     <p>Ranked Progress — Win Rate &gt; Games Played</p>
   </div>
   <div class="header-badges">
@@ -415,6 +456,12 @@ tr.played-today td{opacity:0.5;}
 <!-- CUENTAS -->
 <div id="cuentas" class="section active">
   <div class="cards-row" id="summary-cards"></div>
+<div class="eva-controls"><label for="eva-theme">INTERFACE / TEMA</label><select id="eva-theme"><option value="modern">EVA Modern · Jhin</option><option value="original">EVA Original</option><option value="mono">EVA Mono</option><option value="classic">Clásico</option></select><button type="button" class="btn btn-sm" id="eva-backup">Exportar respaldo JSON</button><span id="eva-backup-status" role="status"></span></div>
+<div class="eva-dashboard">
+<section class="eva-panel"><h2>01 / COMBAT PERFORMANCE</h2><div class="eva-ring-row"><svg class="eva-ring" viewBox="0 0 88 88" aria-hidden="true"><circle class="track" cx="44" cy="44" r="36"/><circle class="fill" id="eva-ring-fill" cx="44" cy="44" r="36"/></svg><div><div class="eva-value" id="eva-wr">—</div><div class="eva-sub" id="eva-wl"></div></div></div><div class="eva-sub">WIN RATE GLOBAL</div></section>
+<section class="eva-panel"><h2>02 / DAILY DEPLOYMENT</h2><div class="eva-value" id="eva-daily">—</div><div class="eva-meter" id="eva-meter" role="progressbar" aria-label="Cuentas jugadas hoy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="eva-meter-fill"></span></div><div class="eva-sub">CUENTAS MARCADAS HOY</div><div class="eva-sub" id="eva-rank"></div></section>
+<section class="eva-panel"><h2>03 / MATCH TELEMETRY</h2><div class="eva-status" id="eva-status">REGISTRO LOCAL</div><div class="eva-signal" id="eva-signal" aria-label="Últimos resultados"></div><div class="eva-sub" id="eva-last">Sin partidas registradas</div></section>
+</div>
   <div class="toolbar">
     <label>Ordenar por</label>
     <select id="sort-select" onchange="renderTable()">
@@ -1012,8 +1059,8 @@ function renderGrafica(){
   const ctx2=document.getElementById('wrChart').getContext('2d');
   const ctx3=document.getElementById('csChart').getContext('2d');
   const ctx4=document.getElementById('kdaChart').getContext('2d');
-  const gridColor='rgba(30,45,61,0.8)';
-  const textColor='#4a6070';
+  const gridColor=getComputedStyle(document.documentElement).getPropertyValue("--border").trim();
+  const textColor=getComputedStyle(document.documentElement).getPropertyValue("--text3").trim();
   Chart.defaults.color=textColor;
   Chart.defaults.borderColor=gridColor;
 
@@ -1406,5 +1453,35 @@ function showTab(id){
 checkRacha();
 renderAll();
 </script>
+<script>
+(function(){
+const root=document.documentElement, selector=document.getElementById('eva-theme');
+const themes=['modern','original','mono','classic'];let initial='modern';
+try{const v=localStorage.getItem('jhin_eva_theme_v1');if(themes.includes(v))initial=v;}catch(e){}
+function apply(v){root.dataset.eva=v;selector.value=v;try{localStorage.setItem('jhin_eva_theme_v1',v)}catch(e){}}
+selector.addEventListener('change',()=>apply(selector.value));apply(initial);
+document.getElementById('eva-backup').addEventListener('click',()=>{
+const status=document.getElementById('eva-backup-status');
+try{const daily={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^played_\d+_\d+_\d+$/.test(k))daily[k]=localStorage.getItem(k);}
+const blob=new Blob([JSON.stringify({format:'jhin-eva-backup-v1',exportedAt:new Date().toISOString(),storageKey:'jhin_tracker_v3',data,daily},null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jhin-atelier-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Respaldo generado';}catch(e){status.textContent='No se pudo exportar';}
+});
+function refresh(){
+const accounts=data.cuentas,w=accounts.reduce((a,c)=>a+(Number(c.wins)||0),0),l=accounts.reduce((a,c)=>a+(Number(c.losses)||0),0),pct=w+l?Math.round(w/(w+l)*100):0;
+const put=(id,v)=>document.getElementById(id).textContent=v;
+put('eva-wr',w+l?pct+'%':'—');put('eva-wl',w+' W / '+l+' L');
+document.getElementById('eva-ring-fill').style.strokeDasharray=(226.2*pct/100)+' 226.2';
+const played=loadTodayPlayed(),count=accounts.filter(c=>played.includes(c.id)).length,daily=accounts.length?Math.round(count/accounts.length*100):0;
+put('eva-daily',count+' / '+accounts.length);document.getElementById('eva-meter-fill').style.width=daily+'%';document.getElementById('eva-meter').setAttribute('aria-valuenow',daily);
+const best=[...accounts].sort((a,b)=>divScore(b.div)-divScore(a.div))[0];put('eva-rank',best?'MAYOR RANGO ACTUAL / '+best.div:'SIN CUENTAS');
+const recent=data.historial.slice(-12),signal=document.getElementById('eva-signal');signal.replaceChildren();
+for(const h of recent){const el=document.createElement('span');el.className=h.resultado==='win'?'win':'loss';el.textContent=h.resultado==='win'?'W':'L';el.title=h.resultado==='win'?'Victoria':'Derrota';signal.append(el);}
+const last=recent[recent.length-1];put('eva-last',last?(last.resultado==='win'?'VICTORIA':'DERROTA')+(last.champ?' / VS '+last.champ:''):'Sin partidas registradas');
+const warning=recent.length>=RACHA_LIMITE&&recent.slice(-RACHA_LIMITE).every(h=>h.resultado==='loss');const state=document.getElementById('eva-status');state.dataset.warning=String(warning);state.textContent=warning?'RACHA DE DERROTAS':'REGISTRO LOCAL';
+}
+const oldRender=renderAll;renderAll=function(){oldRender();refresh();};
+const oldToggle=toggleHoy;toggleHoy=function(id,el){oldToggle(id,el);refresh();};
+refresh();
+})();</script>
 </body>
 </html>
