@@ -1,0 +1,62 @@
+/* EVA-inspired native UI for Jhin Atelier. Existing application logic is unchanged. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+html[data-eva=modern]{--bg:#09090b;--panel:#141418;--raised:#212126;--border:#37343a;--text:#f2eee6;--muted:#a8a8a0;--gold:#d3b57b;--green:#78d4a0;--red:#ff8b96;--eva-wine:#802936;--eva-mono:'IBM Plex Mono',monospace}
+html[data-eva=original]{--bg:#100a08;--panel:#21140e;--raised:#302016;--border:#64412a;--text:#ffe4c4;--muted:#dbb58d;--gold:#ff9e42;--green:#8ee6aa;--red:#ff8272;--eva-wine:#913524;--eva-mono:'IBM Plex Mono',monospace}
+html[data-eva=mono]{--bg:#101011;--panel:#18181a;--raised:#262629;--border:#47474b;--text:#f5f5f5;--muted:#bcbcbc;--gold:#e0e0e0;--green:#b5dec4;--red:#f3aaaa;--eva-wine:#55545a;--eva-mono:'IBM Plex Mono',monospace}
+html[data-eva]:not([data-eva=classic]) body{background:linear-gradient(90deg,#ffffff04 1px,transparent 1px),linear-gradient(#ffffff04 1px,transparent 1px),var(--bg);background-size:48px 48px}
+html[data-eva]:not([data-eva=classic]) .sidebar{background:var(--bg);border-color:var(--border);border-right:2px solid var(--border)}
+html[data-eva]:not([data-eva=classic]) .brand-mark{transform:none;clip-path:polygon(0 0,80% 0,100% 18%,100% 100%,20% 100%,0 82%);font:600 29px 'Barlow Condensed',sans-serif;background:var(--panel)}
+html[data-eva]:not([data-eva=classic]) :is(.brand b,.brand-mark,.gold-text,.kicker,.eyebrow,.text-btn){color:var(--gold)}
+html[data-eva]:not([data-eva=classic]) :is(.brand small,.side-caption,.eyebrow,.top-season,.kicker,.metric-label,th,.panel-head small,.summary-totals small,.summary-peak small,.form-caption){font-family:var(--eva-mono);letter-spacing:.07em;text-transform:uppercase}
+html[data-eva]:not([data-eva=classic]) :is(.nav-link,.panel,.metric,.button,.pill,.result-icon,.strategy-card,.overview-summary,.latest-match,.best-accounts article,.avatar,.rune-choice,.notice,dialog,input,select,textarea,.honor-badge,.restriction-badge,#toast){border-radius:0}
+html[data-eva]:not([data-eva=classic]) .nav-link.active{color:var(--gold);background:var(--raised);box-shadow:inset 3px 0 var(--gold);border:1px solid var(--border)}
+html[data-eva]:not([data-eva=classic]) .nav-link{border:1px solid transparent}
+html[data-eva]:not([data-eva=classic]) .topbar{background:var(--panel);border-bottom:2px solid var(--gold)}
+html[data-eva]:not([data-eva=classic]) .page-heading h1,html[data-eva]:not([data-eva=classic]) .accounts-banner h1{font:600 clamp(36px,4vw,56px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:.025em}
+html[data-eva]:not([data-eva=classic]) h1 em{color:var(--gold)}
+html[data-eva]:not([data-eva=classic]) :is(.panel,.metric,.strategy-card,.best-accounts article){background:var(--panel);border-color:var(--border);border-top:2px solid var(--gold)}
+html[data-eva]:not([data-eva=classic]) :is(.metric,.strategy-card,.best-accounts article){position:relative}
+html[data-eva]:not([data-eva=classic]) :is(.metric,.strategy-card,.best-accounts article)::after{content:'';position:absolute;top:5px;right:5px;width:12px;height:12px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);pointer-events:none}
+html[data-eva]:not([data-eva=classic]) :is(.metric-value,.summary-totals strong,.latest-stat strong,.best-accounts strong){font-family:var(--eva-mono);font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+html[data-eva]:not([data-eva=classic]) .metric-value{font-size:clamp(25px,3vw,38px)}
+html[data-eva]:not([data-eva=classic]) .panel-head{background:var(--raised);border-bottom:1px solid var(--border)}
+html[data-eva]:not([data-eva=classic]) .panel-head h2{font:600 17px 'Barlow Condensed',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
+html[data-eva]:not([data-eva=classic]) .panel-head h2::before{content:'▰ ';font-size:12px}
+html[data-eva]:not([data-eva=classic]) .button.primary{background:var(--eva-wine);color:#fff;border-color:var(--red)}
+html[data-eva]:not([data-eva=classic]) .button.gold{border-color:var(--gold);color:var(--gold)}
+html[data-eva]:not([data-eva=classic]) :is(input,select,textarea){background:var(--bg);border-color:var(--border)}
+html[data-eva]:not([data-eva=classic]) .accounts-banner{border-color:var(--gold)}
+html[data-eva]:not([data-eva=classic]) table th{background:var(--raised);color:var(--muted);font-size:12px}
+html[data-eva]:not([data-eva=classic]) tbody tr:nth-child(even){background:#ffffff03}
+html[data-eva]:not([data-eva=classic]) tbody tr:hover{background:var(--raised)}
+html[data-eva]:not([data-eva=classic]) :is(.bar,.goal-progress,.summary-results){height:9px;border-radius:0;background:var(--raised);overflow:hidden}
+html[data-eva]:not([data-eva=classic]) .bar{width:66px}
+html[data-eva]:not([data-eva=classic]) :is(.bar i,.goal-progress i,.summary-results span){background-image:repeating-linear-gradient(90deg,transparent 0 5px,var(--panel) 5px 7px)}
+html[data-eva]:not([data-eva=classic]) .summary-results span{background-color:var(--green)}
+html[data-eva]:not([data-eva=classic]) .overview-summary{background:linear-gradient(115deg,var(--panel),var(--bg));border-color:var(--border);border-top:3px solid var(--gold)}
+html[data-eva]:not([data-eva=classic]) .summary-peak svg{filter:drop-shadow(0 0 8px #ffffff18)}
+html[data-eva]:not([data-eva=classic]) .latest-match{background:var(--panel);border-color:var(--border);border-left:4px solid var(--gold)}
+html[data-eva]:not([data-eva=classic]) .latest-loss{border-left-color:var(--red)}
+html[data-eva]:not([data-eva=classic]) .form-strip span{font:11px var(--eva-mono);border-radius:0;border:1px solid currentColor;min-width:24px;text-align:center}
+html[data-eva]:not([data-eva=classic]) .form-strip .win{color:var(--green);background:#173323}
+html[data-eva]:not([data-eva=classic]) .form-strip .loss{color:var(--red);background:#391b22}
+html[data-eva]:not([data-eva=classic]) .account-name .account-sync-time{color:var(--muted)}
+html[data-eva]:not([data-eva=classic]) .chart{background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 39px 40px)}
+html[data-eva]:not([data-eva=classic]) .chart text{font-family:var(--eva-mono)}
+html[data-eva]:not([data-eva=classic]) dialog{border:1px solid var(--gold)}
+html[data-eva]:not([data-eva=classic]) .dialog-head{background:var(--raised);border-bottom:2px solid var(--gold)}
+html[data-eva]:not([data-eva=classic]) #toast{border-color:var(--gold)}
+.eva-control{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.eva-control select{font:12px var(--eva-mono,monospace);padding:7px;max-width:100%}
+.eva-telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.eva-module{min-width:0;border:1px solid var(--border);border-top:2px solid var(--gold);background:var(--panel);padding:15px;position:relative}
+.eva-module h2{font:500 12px var(--eva-mono);color:var(--gold);letter-spacing:.06em;margin-bottom:12px;overflow-wrap:anywhere}
+.eva-module strong{font:500 28px var(--eva-mono);display:block;color:var(--text)}
+.eva-module small{font:11px var(--eva-mono);color:var(--muted)}
+.eva-gauge{display:flex;align-items:center;gap:12px}.eva-gauge svg{width:72px;height:72px;flex-shrink:0;transform:rotate(-90deg)}.eva-gauge circle{fill:none;stroke-width:7}.eva-gauge .track{stroke:var(--raised)}.eva-gauge .fill{stroke:var(--gold)}
+.eva-cells{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:12px 0}.eva-cells i{height:12px;border:1px solid var(--border);background:var(--raised)}.eva-cells i.on{background:var(--gold);border-color:var(--gold)}
+.eva-status{color:var(--green);font:12px var(--eva-mono)}.eva-status.warn{color:var(--red)}
+html[data-eva=classic] .eva-telemetry{display:none}
+@media(max-width:900px){.eva-telemetry{grid-template-columns:1fr 1fr}.eva-module:last-child{grid-column:1/-1}}
+@media(max-width:600px){.eva-telemetry{grid-template-columns:1fr}.eva-module:last-child{grid-column:auto}.eva-control{width:100%}}
+@media(prefers-reduced-motion:reduce){.eva-module *{animation:none!important;transition:none!important}}
